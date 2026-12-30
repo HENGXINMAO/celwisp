@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; img-src blob:; script-src 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'"
+    />
+    <title>Celwisp / Sprite workbench</title>
+    <style>
+      /*STYLE*/
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="brand">
+        <svg viewBox="0 0 34 34" aria-hidden="true">
+          <path
+            fill="#d1ff75"
+            d="M16 1h4v7h-4zM2 6h7v4h5v9H8v-4H2zM24 8h7v9h-6v3h-5v-9h4zM12 21h11v7h-4v4h-4v-4h-3z"
+          />
+          <path fill="#fff" d="M15 13h4v5h-4z" /></svg
+        >Celwisp
+      </div>
+      <span class="strap">Sprite workbench</span>
+      <div class="push"></div>
+      <button id="reset">Load demo</button>
+      <button id="open" class="primary">Open PNG <b>↗</b></button>
+      <input id="file" hidden type="file" accept="image/png" />
+      <input id="json" hidden type="file" accept=".json" />
+    </header>
+    <main>
+      <div class="top">
+        <div>
+          <div class="cap" id="name">FIELD BOT / DEMO</div>
+          <h1>Ground the loop<span>.</span></h1>
+        </div>
+        <div class="grid-setup">
+          <label
+            >Columns<input type="number" id="columns" min="1" max="128"
+          /></label>
+          <label>Rows<input type="number" id="rows" min="1" max="128" /></label>
+          <label
+            >Alpha ≥<input type="number" id="threshold" min="1" max="255"
+          /></label>
+          <label
+            >Padding<input type="number" id="padding" min="0" max="32"
+          /></label>
+          <button id="apply">Apply grid</button>
+        </div>
+      </div>
+      <div id="notice" role="alert" hidden></div>
+      <section class="screens" aria-label="Loop comparison">
+        <div class="scope">
+          <div class="caption">
+            <span><i></i> Source</span><span id="drift"></span>
+          </div>
+          <canvas
+            aria-label="Original frame"
+            id="raw"
+            width="620"
+            height="290"
+          ></canvas
+          ><span class="readout" id="origin"></span>
+        </div>
+        <div class="scope fixed">
+          <div class="caption">
+            <span><i></i> Aligned</span><span id="dims"></span>
+          </div>
+          <canvas
+            aria-label="Aligned frame"
+            id="fixed"
+            width="620"
+            height="290"
+          ></canvas
+          ><span class="readout" id="anchor"></span>
+        </div>
+      </section>
+      <div class="controls">
+        <button id="play" class="primary">Ⅱ Pause</button
+        ><button id="prev" aria-label="Previous frame">←</button
+        ><button id="next" aria-label="Next frame">→</button>
+        <span id="counter"></span>
+        <div class="push"></div>
+        <span id="duration"></span>
+        <label class="check"
+          ><input type="checkbox" checked id="guides" /> Guides</label
+        >
+      </div>
+      <div id="track" aria-label="Frame strip"></div>
+      <div class="editor">
+        <strong id="current"></strong>
+        <label
+          >Hold · ms<input type="number" min="10" max="10000" id="ms"
+        /></label>
+        <label>Shift X<input type="number" id="dx" /></label>
+        <label>Shift Y<input type="number" id="dy" /></label>
+        <label
+          >Event<input
+            type="text"
+            maxlength="40"
+            placeholder="Optional"
+            id="event"
+        /></label>
+        <button id="save">Set frame</button>
+        <div id="info"></div>
+      </div>
+      <footer>
+        <button id="load">Load recipe</button
+        ><button id="recipe">Save recipe</button>
+        <div class="push"></div>
+        <button id="meta">Atlas JSON ↓</button
+        ><button class="primary" id="png">Atlas PNG ↓</button>
+      </footer>
+      <p>
+        Use a transparent, evenly spaced PNG. Select a frame to adjust its pose.
+        A negative Y shift lifts it off the ground. Applying a different grid
+        resets frame edits.
+      </p>
+    </main>
+    <script>
+      /*LOGIC*/
+    </script>
+  </body>
+</html>
